@@ -17,18 +17,18 @@ Here is how an animation would look like:
 Let us split the task into simple steps.
 
 <h1>Step 1: read the tinyraytracer article</h1>
-Да, именно так. Самым первым делом нужно прочитать  <a href="https://habr.com/ru/post/436790/">предыдущую главу</a>, которая рассказывает об основах трассировки лучей. Она совсем короткая, в принципе, всякие отражения-преломления можно не читать, но хотя бы до рассеянного освещения дочитать всё же рекомендую. Код достаточно простой, народ его даже на микроконтроллерах запускает:
+Yup, that's right. The first thing you need to do is to read <a href="https://habr.com/ru/post/436790/">the previous chapter</a>, which describes the basics of ray tracing. It is very short, in fact, you can skip the reflections and refractions, but I recommend to read at least up to the diffuse lighting stage. The code is quite simple, people even launch it on microcontrollers:
 
 <img src="https://user-images.githubusercontent.com/1893754/51790311-aabe0600-2193-11e9-8a06-4f7101b1af59.gif"/>
 
-<h1>Этап второй: рисуем одну сферу</h1>
-Давайте нарисуем одну сферу, не заморачиваясь ни материалами, ни освещением. Для простоты эта сфера будет жить в центре координат. Примерно вот такую картинку я хочу получить:
+<h1>Step 2: draw one sphere at the screen</h1>
+Let's draw one sphere without being obsessed with materials or lighting. For simplicity this sphere will live in the center of coordinates. I want to get such a picture:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinykaboom/c45987e9c4ad8594282e2af40775910b2b1c51ec/out.jpg"/>
 
-Код смотреть <a href="https://github.com/ssloy/tinykaboom/tree/c45987e9c4ad8594282e2af40775910b2b1c51ec">здесь</a>, но давайте я приведу основной прямо в тексте статьи:
+The source code is available <a href="https://github.com/ssloy/tinykaboom/tree/c45987e9c4ad8594282e2af40775910b2b1c51ec">here</a>, but it is short, so let's list it:
 
-<source lang="cpp">
+```c++
 #define _USE_MATH_DEFINES
 #include <cmath>
 #include <algorithm>
@@ -86,7 +86,7 @@ int main() {
 
     return 0;
 }
-</source>
+```
 
 Класс векторов живёт в файле geometry.h, описывать я его здесь не буду: во-первых, там всё тривиально, простое манипулирование двух и трёхмерными векторами (сложение, вычитание, присваивание, умножение на скаляр, скалярное произвдение), а во-вторых, @gbg его уже <a href="https://habr.com/ru/post/248909/">подробно описал</a> в рамках курса лекций по компьютерной графике.
 
