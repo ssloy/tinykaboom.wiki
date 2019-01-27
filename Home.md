@@ -17,9 +17,9 @@ Here is how an animation would look like:
 Let us split the task into simple steps.
 
 <h1>Step 1: read the tinyraytracer article</h1>
-Yup, that's right. The first thing you need to do is to read <a href="https://github.com/ssloy/tinyraytracer/wiki">the previous chapter</a>, which describes the basics of ray tracing. It is very short, in fact, you can skip the reflections and refractions, but I recommend to read at least up to the diffuse lighting stage. The code is quite simple, people even launch it on microcontrollers:
+Yup, that's right. The first thing you need to do is to read <a href="https://github.com/ssloy/tinyraytracer/wiki">the previous chapter</a>, which describes the basics of ray tracing. It is very short, in fact, you can skip the reflections and refractions, but I recommend to read at least up to the diffuse lighting stage. The code is quite simple, people even launch it on microcontrollers:  
 
-<img src="https://user-images.githubusercontent.com/1893754/51790311-aabe0600-2193-11e9-8a06-4f7101b1af59.gif"/>
+![](https://user-images.githubusercontent.com/1893754/51790311-aabe0600-2193-11e9-8a06-4f7101b1af59.gif)
 
 <h1>Step 2: draw one sphere at the screen</h1>
 Let's draw one sphere without being obsessed with materials or lighting. For simplicity this sphere will live in the center of coordinates. I want to get such a picture:
