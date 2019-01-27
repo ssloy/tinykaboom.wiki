@@ -209,4 +209,4 @@ The colors are defined as a simple linear ramp between five key colors. Here is 
 <img src="https://raw.githubusercontent.com/ssloy/tinykaboom/master/out.jpg"/>
 
 <h1>Conclusion</h1>
-This raytracing technique is known as the ray marching. The home assignement: take the previous <a href="https://github.com/ssloy/tinyraytracer/wiki">raytracer</a> with blackjack and refractions, and merge it with the KABOOM! Make the KABOOM! illuminate the scene. KABOOM!
+This raytracing technique is known as the ray marching. The home assignement: take the previous <a href="https://github.com/ssloy/tinyraytracer/wiki">raytracer</a> with blackjack and refractions, and merge it with the KABOOM! Make the KABOOM! illuminate the scene. Add transparency. KABOOM!
