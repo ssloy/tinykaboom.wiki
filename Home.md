@@ -14,10 +14,10 @@ Here is how an animation would look like:
 
 <img src="https://github.com/ssloy/tinykaboom/raw/master/kaboom.gif"/>
 
-Let us split the task into simple steps.
+Let us split the task into simple steps. As in the raytracing article, to ease the reading flow I adopt the rule **1 step = 1 commit**. This way the built-in github diff visualization tool comes extremely handy. 
 
 <h1>Step 1: read the tinyraytracer article</h1>
-Yup, that's right. The first thing you need to do is to read <a href="https://github.com/ssloy/tinyraytracer/wiki">the previous chapter</a>, which describes the basics of ray tracing. It is very short, in fact, you can skip the reflections and refractions, but I recommend to read at least up to the diffuse lighting stage. The code is quite simple, people even launch it on microcontrollers:  
+Well, for the step 1 there is no commit. Yup, that's right. The first thing you need to do is to read <a href="https://github.com/ssloy/tinyraytracer/wiki">the previous chapter</a>, which describes the basics of ray tracing. It is very short, in fact, you can skip the reflections and refractions, but I recommend to read at least up to the diffuse lighting stage. The code is quite simple, people even launch it on microcontrollers:  
 
 ![](https://user-images.githubusercontent.com/1893754/51790311-aabe0600-2193-11e9-8a06-4f7101b1af59.gif)
 
@@ -100,7 +100,7 @@ Let us implement the simplest diffuse lighting, this is the image I want to get:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinykaboom/ef22c62142f293cc84a15cc4a6a64882ac1b2f6e/out.jpg"/>
 
-As in the raytracing article, to ease the reading flow I follow the rule 1 step = 1 commit. The changes are visible <a href="https://github.com/ssloy/tinykaboom/commit/ef22c62142f293cc84a15cc4a6a64882ac1b2f6e">here</a>. 
+The changes are visible <a href="https://github.com/ssloy/tinykaboom/commit/ef22c62142f293cc84a15cc4a6a64882ac1b2f6e">in the diff tool</a>. 
 
 For the diffuse lighting, in addition to the point of intersection, whe need to know the vector of normal to the surface at this point. I compute this normal vector by simple <a href="https://en.wikipedia.org/wiki/Finite_difference">finite differences</a> on our signed distance function:
 
