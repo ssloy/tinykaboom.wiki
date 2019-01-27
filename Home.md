@@ -10,13 +10,13 @@ So, how to draw such a picture in 180 lines of code under such restrictions?
 
 <img src="https://raw.githubusercontent.com/ssloy/tinykaboom/master/out.jpg"/>
 
-Here how an animation would look like:
+Here is how an animation would look like:
 
 <img src="https://github.com/ssloy/tinykaboom/raw/master/kaboom.gif"/>
 
-А теперь разобьём всю задачу на несколько этапов:
+Let us split the task into simple steps.
 
-<h1>Этап первый: прочитать предыдущую статью</h1>
+<h1>Step 1: read the tinyraytracer article</h1>
 Да, именно так. Самым первым делом нужно прочитать  <a href="https://habr.com/ru/post/436790/">предыдущую главу</a>, которая рассказывает об основах трассировки лучей. Она совсем короткая, в принципе, всякие отражения-преломления можно не читать, но хотя бы до рассеянного освещения дочитать всё же рекомендую. Код достаточно простой, народ его даже на микроконтроллерах запускает:
 
 <img src="https://user-images.githubusercontent.com/1893754/51790311-aabe0600-2193-11e9-8a06-4f7101b1af59.gif"/>
