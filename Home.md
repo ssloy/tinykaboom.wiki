@@ -16,12 +16,12 @@ Here is how an animation would look like:
 
 Let us split the task into simple steps. As in the raytracing article, to ease the reading flow I adopt the rule **1 step = 1 commit**. This way the built-in github diff visualization tool comes extremely handy. 
 
-<h1>Step 1: read the tinyraytracer article</h1>
-Well, for the step 1 there is no commit. Yup, that's right. The first thing you need to do is to read <a href="https://github.com/ssloy/tinyraytracer/wiki">the previous chapter</a>, which describes the basics of ray tracing. It is very short, in fact, you can skip the reflections and refractions, but I recommend to read at least up to the diffuse lighting stage. The code is quite simple, people even launch it on microcontrollers:  
+<h1>Step 0: read the tinyraytracer article</h1>
+Well, for the step 0 there is no commit. Yup, that's right. The first thing you need to do is to read <a href="https://github.com/ssloy/tinyraytracer/wiki">the previous chapter</a>, which describes the basics of ray tracing. It is very short, in fact, you can skip the reflections and refractions, but I recommend to read at least up to the diffuse lighting stage. The code is quite simple, people even launch it on microcontrollers:  
 
 ![](https://user-images.githubusercontent.com/1893754/51790311-aabe0600-2193-11e9-8a06-4f7101b1af59.gif)
 
-<h1>Step 2: draw one sphere at the screen</h1>
+<h1>Step 1: draw one sphere at the screen</h1>
 Let's draw one sphere without being obsessed with materials or lighting. For simplicity this sphere will live in the center of coordinates. I want to get such a picture:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinykaboom/c45987e9c4ad8594282e2af40775910b2b1c51ec/out.jpg"/>
@@ -95,7 +95,7 @@ So, in main() function I have two loops: the second one simply saves the picture
 
 <b>Attention, the main idea of the approach:</b> If in the raytracing article we solved for the intersection of the ray and a sphere analytically, now I compute it numerically. The idea is simple: the sphere has an equation of the form x^2 + y^2 + z^2 - r^2 = 0 ; but the function f(x,y,z) = x^2 + y^2 + y^2 + z^2 - r^2 is defined anywhere in the 3D space. Inside the sphere, the function f(x,y,z) takes negative values, and outside the sphere it is positive. That is, the function f(x,y,z) computes the signed distance to our sphere for each point (x,y,z). Therefore, we will simply slide along the ray until either we get bored or the function f(x,y,z) becomes negative. This is exactly what sphere_trace() does. 
 
-<h1>Step 3: diffuse lighting</h1>
+<h1>Step 2: diffuse lighting</h1>
 Let us implement the simplest diffuse lighting, this is the image I want to get:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinykaboom/ef22c62142f293cc84a15cc4a6a64882ac1b2f6e/out.jpg"/>
@@ -117,7 +117,7 @@ Vec3f distance_field_normal(const Vec3f &pos) {
 
 Of course, since we draw a simple sphere, the normal can be obtained much easier, but this approach will serve me later.
 
-<h1>Step 4: let us draw a pattern on our sphere</h1>
+<h1>Step 3: let us draw a pattern on our sphere</h1>
 Let's draw a pattern on our sphere, for example, this one:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinykaboom/45ea36a1568ca8e1b2f44a1ea55a792709983ef9/out.jpg"/>
@@ -128,7 +128,7 @@ How did I draw the image? Of course, I don't have any textures. I just took the 
 
 By the way, note the concentric circles on the sphere - these are the artifacts of my numerical calculation of the intersection.
 
-<h1>Step 5: displacement mapping</h1>
+<h1>Step 4: displacement mapping</h1>
 Why would I want to draw this pattern? In fact, it will help me draw a hedgehog like this:
 <img src="https://raw.githubusercontent.com/ssloy/tinykaboom/2c9e70fcee4f09fb563e5272f349763654b1eaad/out.jpg"/>
 
@@ -145,7 +145,7 @@ float signed_distance(const Vec3f &p) {
 
 In fact, I re-defined the distance to the surface, I compute it as x^2+y^2+z^2 - r^2 - sin(x)*sin(y)*sin(z). We have just drew an <a href="https://en.wikipedia.org/wiki/Implicit_surface">implicit surface</a>.
 
-<h1>Step 6: one more implicit surface</h1>
+<h1>Step 5: one more implicit surface</h1>
 Why do I evaluate the product of sines only for the points lying on the sphere? Let us re-define the distance function:
 
 ```c++
@@ -161,7 +161,7 @@ The difference is very small, it is better visible <a href="https://github.com/s
 
 In such a way we can draw disconnected components!
 
-<h1>Step 7: pseudorandom noise</h1>
+<h1>Step 6: pseudorandom noise</h1>
 The previous picture is already starting to resemble an explosion, but the product of sines gives a very regular pattern. I'd like to have some more "torn", more "random" function... We will be helped by the <a href="https://en.wikipedia.org/wiki/Perlin_noise">Perlin's noise</a>. Something like this would be much better for our purposes:
 
 <img src="https://upload.wikimedia.org/wikipedia/en/e/e5/Perlin.png"/>
@@ -182,7 +182,7 @@ So let us add <a href="https://github.com/ssloy/tinykaboom/commit/6ac4658d75cada
 
 Please notice that we did not modify the actual rendering code! We have only redefined the distance to the surface, i.e. the function that "bends" and "tores" the sphere.
 
-<h1>Step 8, the final one: fire colors</h1>
+<h1>Step 7, the final one: fire colors</h1>
 The only thing I have added in this commit, is the fire colors. Instead of uniform white color I apply colors as a function of the noise amount, <a href="https://github.com/ssloy/tinykaboom/commit/585c779712baa7bdae89e6eeccdb90da12bcbf06">check the modifications</a>:
 
 ```c++
