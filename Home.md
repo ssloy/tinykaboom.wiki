@@ -104,7 +104,7 @@ As in the raytracing article, to ease the reading flow I follow the rule 1 step 
 
 For the diffuse lighting, in addition to the point of intersection, whe need to know the vector of normal to the surface at this point. I compute this normal vector by simple <a href="https://en.wikipedia.org/wiki/Finite_difference">final differences</a> on our signed distance function:
 
-<source lang="cpp">
+```c++
 Vec3f distance_field_normal(const Vec3f &pos) {
     const float eps = 0.1;
     float d = signed_distance(pos);
@@ -113,7 +113,7 @@ Vec3f distance_field_normal(const Vec3f &pos) {
     float nz = signed_distance(pos + Vec3f(0, 0, eps)) - d;
     return Vec3f(nx, ny, nz).normalize();
 }
-</source>
+```
 
 Of course, since we draw a simple sphere, the normal can be obtained much easier, but this approach will serve me later.
 
@@ -135,25 +135,25 @@ Why would I want to draw this pattern? In fact, it will help me draw a hedgehog 
 Where my pattern was black, I want to make a dent on our sphere, and where it was white, on the contrary, I'll do a hump. This trick is known under the name of the <a href="https://en.wikipedia.org/wiki/Displacement_mapping">displacement mapping</a>.
 To implement it, it suffices to <a href="https://github.com/ssloy/tinykaboom/commit/2c9e70fcee4f09fb563e5272f349763654b1eaad">modify three lines</a> in the source code:
 
-<source lang="cpp">
+```c++
 float signed_distance(const Vec3f &p) {
     Vec3f s = Vec3f(p).normalize(sphere_radius);
     float displacement = sin(16*s.x)*sin(16*s.y)*sin(16*s.z)*noise_amplitude;
     return p.norm() - (sphere_radius + displacement);
 }
-</source>
+```
 
 In fact, I re-defined the distance to the surface, I compute it as x^2+y^2+z^2 - r^2 - sin(x)*sin(y)*sin(z). We have just drew an <a href="https://en.wikipedia.org/wiki/Implicit_surface">implicit surface</a>.
 
 <h1>Step 6: one more implicit surface</h1>
 Why do I evaluate the product of sines only for the points lying on the sphere? Let us re-define the distance function:
 
-<source lang="cpp">
+```c++
 float signed_distance(const Vec3f &p) {
     float displacement = sin(16*p.x)*sin(16*p.y)*sin(16*p.z)*noise_amplitude;
     return p.norm() - (sphere_radius + displacement);
 }
-</source>
+```
 
 The difference is very small, it is better visible <a href="https://github.com/ssloy/tinykaboom/commit/ec1ed71b23bf398af1aade84e1a7a45afcbe57b5">in the github diff</a> tool. Here is the render:
 
@@ -185,7 +185,7 @@ Please notice that we did not modify the actual rendering code! We have only red
 <h1>Step 8, the final one: fire colors</h1>
 The only thing I have added in this commit, is the fire colors. Instead of uniform white color I apply colors as a function of the noise amount:
 
-<source lang="cpp">
+```c++
 Vec3f palette_fire(const float d) {
     const Vec3f   yellow(1.7, 1.3, 1.0); // note that the color is "hot", i.e. has components >1
     const Vec3f   orange(1.0, 0.6, 0.0);
@@ -202,7 +202,7 @@ Vec3f palette_fire(const float d) {
         return lerp(red, orange, x*4.f-2.f);
     return lerp(orange, yellow, x*4.f-3.f);
 }
-</source>
+```
 
 The colors are defined as a simple linear ramp between five key colors. Here is the final render!
 
