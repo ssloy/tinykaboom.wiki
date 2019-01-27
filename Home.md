@@ -2,7 +2,7 @@
 
 **This is a software ray marching rendering. It is closely related to my  [software raytracer](https://github.com/ssloy/tinyraytracer/wiki). If you are looking for a software rasterizer, check the [other part of the lectures](https://github.com/ssloy/tinyrenderer/wiki).**
 
-This article shows a trivial implementation of a ray marching, the goal is to go a little bit beyond simple spheres I rendered  in my <a href="https://github.com/ssloy/tinyraytracer/wiki">raytracer project</a>. I do not aim at getting photorealistic images, I want to have a *simple* stuff applicable to cartoons.
+This article shows a trivial implementation of a ray marching, the goal is to go a little bit beyond simple spheres I rendered  in my <a href="https://github.com/ssloy/tinyraytracer/wiki">raytracer project</a>. I do not aim at getting photorealistic images, I want to have a *simple* stuff applicable to video games.
 
 As always, we only have a bare compiler at our disposal, no third-party libraries are allowed. I don't want to bother with window managers, mouse/keyboard processing and so on. The result of our program will be a simple picture saved on the disk. I do not pursue speed/optimization at all, my goal is to show the underlying principles.
 
