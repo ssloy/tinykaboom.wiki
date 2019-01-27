@@ -102,7 +102,7 @@ Let us implement the simplest diffuse lighting, this is the image I want to get:
 
 As in the raytracing article, to ease the reading flow I follow the rule 1 step = 1 commit. The changes are visible <a href="https://github.com/ssloy/tinykaboom/commit/ef22c62142f293cc84a15cc4a6a64882ac1b2f6e">here</a>. 
 
-For the diffuse lighting, in addition to the point of intersection, whe need to know the vector of normal to the surface at this point. I compute this normal vector by simple <a href="https://en.wikipedia.org/wiki/Finite_difference">final differences</a> on our signed distance function:
+For the diffuse lighting, in addition to the point of intersection, whe need to know the vector of normal to the surface at this point. I compute this normal vector by simple <a href="https://en.wikipedia.org/wiki/Finite_difference">finite differences</a> on our signed distance function:
 
 ```c++
 Vec3f distance_field_normal(const Vec3f &pos) {
