@@ -183,7 +183,7 @@ So let us add <a href="https://github.com/ssloy/tinykaboom/commit/6ac4658d75cada
 Please notice that we did not modify the actual rendering code! We have only redefined the distance to the surface, i.e. the function that "bends" and "tores" the sphere.
 
 <h1>Step 8, the final one: fire colors</h1>
-The only thing I have added in this commit, is the fire colors. Instead of uniform white color I apply colors as a function of the noise amount:
+The only thing I have added in this commit, is the fire colors. Instead of uniform white color I apply colors as a function of the noise amount, <a href="https://github.com/ssloy/tinykaboom/commit/585c779712baa7bdae89e6eeccdb90da12bcbf06">check the modifications</a>:
 
 ```c++
 Vec3f palette_fire(const float d) {
