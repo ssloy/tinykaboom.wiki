@@ -4,7 +4,7 @@
 
 This article shows a trivial implementation of a ray marching, the goal is to go a little bit beyond simple spheres I rendered  in my <a href="https://github.com/ssloy/tinyraytracer/wiki">raytracer project</a>. I do not want to get photorealistic images, I want to have a *simple* stuff applicable to cartoons.
 
-As always, we only have a bare compiler at our disposal, no third-party libraries are allowed. I don't want to bother with window managers, mouse/keyboard processing and so on. The result of our program will be a simple picture saved on the disk. I do not pursue speed/optimization at all, my goal is to show the basic principles.
+As always, we only have a bare compiler at our disposal, no third-party libraries are allowed. I don't want to bother with window managers, mouse/keyboard processing and so on. The result of our program will be a simple picture saved on the disk. I do not pursue speed/optimization at all, my goal is to show the underlying principles.
 
 So, how to draw such a picture in 180 lines of code under such restrictions?
 
