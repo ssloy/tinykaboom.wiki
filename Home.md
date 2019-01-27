@@ -95,14 +95,14 @@ So, in main() function I have two loops: the second one simply saves the picture
 
 <b>Attention, the main idea of the approach:</b> If in the raytracing article we solved for the intersection of the ray and a sphere analytically, now I compute it numerically. The idea is simple: the sphere has an equation of the form x^2 + y^2 + z^2 - r^2 = 0 ; but the function f(x,y,z) = x^2 + y^2 + y^2 + z^2 - r^2 is defined anywhere in the 3D space. Inside the sphere, the function f(x,y,z) takes negative values, and outside the sphere it is positive. That is, the function f(x,y,z) computes the signed distance to our sphere for each point (x,y,z). Therefore, we will simply slide along the ray until either we get bored or the function f(x,y,z) becomes negative. This is exactly what sphere_trace() does. 
 
-<h1>Этап третий: примитивное освещение</h1>
-Давайте закодим простейшее диффузуное освещение, вот такую картинку я хочу получить на выходе:
+<h1>Step 3: diffuse lighting</h1>
+Let us implement the simplest diffuse lighting, this is the image I want to get:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinykaboom/ef22c62142f293cc84a15cc4a6a64882ac1b2f6e/out.jpg"/>
 
-Как и в прошлой статье, для простоты чтения я сделал один этап = один коммит. Изменения можно <a href="https://github.com/ssloy/tinykaboom/commit/ef22c62142f293cc84a15cc4a6a64882ac1b2f6e">смотреть тут</a>. 
+As in the raytracing article, to ease the reading flow I follow the rule 1 step = 1 commit. The changes are visible <a href="https://github.com/ssloy/tinykaboom/commit/ef22c62142f293cc84a15cc4a6a64882ac1b2f6e">here</a>. 
 
-Для диффузного освещения нам мало посчитать точку пересечения луча с поверхностью, нам нужно знать вектор нормали к поверхности в этой точке. Я этот нормальный вектор получил простыми <a href="https://en.wikipedia.org/wiki/Finite_difference">конечными разностями</a> по нашей функции расстояния до поверхности:
+For the diffuse lighting, in addition to the point of intersection, whe need to know the vector of normal to the surface at this point. I compute this normal vector by simple <a href="https://en.wikipedia.org/wiki/Finite_difference">final differences</a> on our signed distance function:
 
 <source lang="cpp">
 Vec3f distance_field_normal(const Vec3f &pos) {
@@ -115,26 +115,25 @@ Vec3f distance_field_normal(const Vec3f &pos) {
 }
 </source>
 
-В принципе, конечно, поскольку мы рисуем сферу, то нормаль можно получить гораздо проще, но я сделал так с заделом на будущее.
+Of course, since we draw a simple sphere, the normal can be obtained much easier, but this approach will serve me later.
 
-<h1>Этап четвёртый: давайте нарисуем паттерн на нашей сфере</h1>
-А давайте нарисум какой-нибудь паттерн на нашей сфере, например, вот такой:
+<h1>Step 4: let us draw a pattern on our sphere</h1>
+Let's draw a pattern on our sphere, for example, this one:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinykaboom/45ea36a1568ca8e1b2f44a1ea55a792709983ef9/out.jpg"/>
 
-Для этого в предыдущем коде я изменил <a href="https://github.com/ssloy/tinykaboom/commit/45ea36a1568ca8e1b2f44a1ea55a792709983ef9">всего две строчки!</a>
+For this rendering I only modified <a href="https://github.com/ssloy/tinykaboom/commit/45ea36a1568ca8e1b2f44a1ea55a792709983ef9">two lines in the code!</a>
 
-Как я это сделал? Разумеется, у меня нет никаких текстур. Я просто взял функцию g(x,y,z) = sin(x) * sin(y) * sin(z) ; она опять же определена во всём пространстве. Когда мой луч пересекает сферу в какой-то точке, то значение функции g(x,y,z) в этой точке мне задаёт цвет пикселя.
+How did I draw the image? Of course, I don't have any textures. I just took the function g(x,y,z) = sin(x) * sin(y) * sin(z); it is defined for each point of the 3D space. When my ray crosses the sphere at some point (x,y,z), the value of the function g(x,y,z) sets the pixel color of the sphere.
 
-Кстати, обратите внимание на концентрические круги по сфере - это артефакты моего численного подсчёта пересечения.
+By the way, note the concentric circles on the sphere - these are the artifacts of my numerical calculation of the intersection.
 
-<h1>Этап пятый: displacement mapping</h1>
-Для чего я захотел нарисовать этот паттерн? А он мне поможет нарисовать вот такого ёжика:
+<h1>Step 5: displacement mapping</h1>
+Why would I want to draw this pattern? In fact, it will help me draw a hedgehog like this:
 <img src="https://raw.githubusercontent.com/ssloy/tinykaboom/2c9e70fcee4f09fb563e5272f349763654b1eaad/out.jpg"/>
 
-Там, где мой паттерн давал чёрный цвет, я хочу продавить ямку на нашей сфере, а где он был белым, там наоборот, вытянуть горбик.
-
-Чтобы это сделать, достаточно <a href="https://github.com/ssloy/tinykaboom/commit/2c9e70fcee4f09fb563e5272f349763654b1eaad">изменить три строчки</a> в нашем коде:
+Where my pattern was black, I want to make a dent on our sphere, and where it was white, on the contrary, I'll do a hump. This trick is known under the name of the <a href="https://en.wikipedia.org/wiki/Displacement_mapping">displacement mapping</a>.
+To implement it, it suffices to <a href="https://github.com/ssloy/tinykaboom/commit/2c9e70fcee4f09fb563e5272f349763654b1eaad">modify three lines</a> in the source code:
 
 <source lang="cpp">
 float signed_distance(const Vec3f &p) {
