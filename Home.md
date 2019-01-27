@@ -143,10 +143,10 @@ float signed_distance(const Vec3f &p) {
 }
 </source>
 
-То есть, я изменил расчёт расстояния до нашей поверхности, определив его как x^2+y^2+z^2 - r^2 - sin(x)*sin(y)*sin(z). По факту, мы определили <a href="https://en.wikipedia.org/wiki/Implicit_surface">неявную функцию</a>.
+In fact, I re-defined the distance to the surface, I compute it as x^2+y^2+z^2 - r^2 - sin(x)*sin(y)*sin(z). We have just drew an <a href="https://en.wikipedia.org/wiki/Implicit_surface">implicit surface</a>.
 
-<h1>Этап шестой: очередная неявная функция</h1>
-А почему это я оцениваю произведение синусов только для точек, лежащих на поверхности нашей сферы? Давайте переопределим нашу неявную функцию вот так:
+<h1>Step 6: one more implicit surface</h1>
+Why do I evaluate the product of sines only for the points lying on the sphere? Let us re-define the distance function:
 
 <source lang="cpp">
 float signed_distance(const Vec3f &p) {
@@ -155,35 +155,35 @@ float signed_distance(const Vec3f &p) {
 }
 </source>
 
-Разница с предыдущим кодом совсем маленькая, лучше <a href="https://github.com/ssloy/tinykaboom/commit/ec1ed71b23bf398af1aade84e1a7a45afcbe57b5">посмотреть дифф</a>. Вот что получится в итоге:
+The difference is very small, it is better visible <a href="https://github.com/ssloy/tinykaboom/commit/ec1ed71b23bf398af1aade84e1a7a45afcbe57b5">in the github diff</a> tool. Here is the render:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinykaboom/ec1ed71b23bf398af1aade84e1a7a45afcbe57b5/out.jpg"/>
 
-Таким образом мы можем определять несвязные компоненты в нашем объекте!
+In such a way we can draw disconnected components!
 
-<h1>Этап седьмой: псевдослучайный шум</h1>
-Предыдущая картинка уже начинает отдалённо напоминать взрыв, но произведение синусов имеет слишком регулярный паттерн. Нам бы какую-нибудь боолее "рваную", более "случайную" функцию... На помощь нам придёт <a href="https://en.wikipedia.org/wiki/Perlin_noise">шум Перлина</a>. Вот что-нибудь такое нам бы подошло гораздо лучше произведения синусов:
+<h1>Step 7: pseudorandom noise</h1>
+The previous picture is already starting to resemble an explosion, but the product of sines gives a very regular pattern. I'd like to have some more "torn", more "random" function... We will be helped by the <a href="https://en.wikipedia.org/wiki/Perlin_noise">Perlin's noise</a>. Something like this would be much better for our purposes:
 
 <img src="https://upload.wikimedia.org/wikipedia/en/e/e5/Perlin.png"/>
 
-Как генерировать подобный шум - немного оффтоп, но вот основная идея: нужно сгенерировать случайных картинок с разными разрешениями, сгладить их, чтобы получить примерно такой набор:
+How to generate such noise - is out of the scope of this article, but here's the main idea: you need to generate random images with different resolutions, smooth them out to get something like this set:
 
 <img src="https://cdn-images-1.medium.com/max/800/1*IKWYcJmsxKgLgJItPAvgXQ.png"/>
 
-А потом просто их просуммировать:
+And then simply sum all of them:
 
 <img src="https://library.creativecow.net/articles/zwar_chris/fractal_noise/3d_demo.jpg"/>
 
-Подробнее прочитать можно <a href="https://medium.com/100-days-of-algorithms/day-88-perlin-noise-96d23158a44c">здесь</a> и <a href="https://library.creativecow.net/articles/zwar_chris/fractal_noise.php">здесь</a>.
+You can find more details <a href="https://medium.com/100-days-of-algorithms/day-88-perlin-noise-96d23158a44c">here</a> and <a href="https://library.creativecow.net/articles/zwar_chris/fractal_noise.php">here</a>.
 
-Давайте <a href="https://github.com/ssloy/tinykaboom/commit/6ac4658d75cadaf095af7994572d79ceb395af9a">добавим немного кода</a>, генерирующего этот шум, и получим такую картинку:
+So let us add <a href="https://github.com/ssloy/tinykaboom/commit/6ac4658d75cadaf095af7994572d79ceb395af9a">a little bit of code</a>, allowing us to generate the noise, and our render transforms magically:
 
 <img src="https://raw.githubusercontent.com/ssloy/tinykaboom/6ac4658d75cadaf095af7994572d79ceb395af9a/out.jpg"/>
 
-Обратите внимание, что в коде рендеринга я не изменил вообще ничего, изменилась только функция, которая "мнёт" нашу сферу.
+Please notice that we did not modify the actual rendering code! We have only redefined the distance to the surface, i.e. the function that "bends" and "tores" the sphere.
 
-<h1>Этап восьмой, финальный: добавляем цвет</h1>
-Единственное, что я изменил в этом коммите, это вместо равномерного белого цвета я наложил цвет, который линейно зависит от величины приложенного шума:
+<h1>Step 8, the final one: fire colors</h1>
+The only thing I have added in this commit, is the fire colors. Instead of uniform white color I apply colors as a function of the noise amount:
 
 <source lang="cpp">
 Vec3f palette_fire(const float d) {
@@ -204,9 +204,9 @@ Vec3f palette_fire(const float d) {
 }
 </source>
 
-Это простой линейный градиент между пятью ключевыми цветами. Ну а вот картинка!
+The colors are defined as a simple linear ramp between five key colors. Here is the final render!
 
 <img src="https://raw.githubusercontent.com/ssloy/tinykaboom/master/out.jpg"/>
 
-<h1>Заключение</h1>
-Эта техника трассировки лучей называется ray marching. Домашнее задание простое: скрестить предыдущий рейтрейсер с блэкджеком и отражениями с нашим взрывом, да так, чтобы взрыв ещё и освещал всё вокруг!
+<h1>Conclusion</h1>
+This raytracing technique is known as the ray marching. The home assignement: take the previous <a href="https://github.com/ssloy/tinyraytracer/wiki">raytracer</a> with blackjack and refractions, and merge it with the KABOOM! Make the KABOOM! illuminate the scene. KABOOM!
