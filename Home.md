@@ -14,6 +14,8 @@ Here is how an animation would look like:
 
 <img src="https://github.com/ssloy/tinykaboom/raw/master/kaboom.gif"/>
 
+Note that this code is a loose port from a shader available on [shadertoy.com](https://www.shadertoy.com/view/XdfGz8). The main idea is to better explain how it works.
+
 Let us split the task into simple steps. As in the raytracing article, to ease the reading flow I adopt the rule **1 step = 1 commit**. This way the built-in github diff visualization tool comes extremely handy. 
 
 <h1>Step 0: read the tinyraytracer article</h1>
