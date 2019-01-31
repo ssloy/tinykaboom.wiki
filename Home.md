@@ -145,7 +145,7 @@ float signed_distance(const Vec3f &p) {
 }
 ```
 
-In fact, I re-defined the distance to the surface, I compute it as x^2+y^2+z^2 - r^2 - sin(x)*sin(y)*sin(z). We have just drew an <a href="https://en.wikipedia.org/wiki/Implicit_surface">implicit surface</a>.
+In fact, I re-defined the distance to the surface, I compute it as x^2+y^2+z^2 - r^2 - sin(x)*sin(y)*sin(z). We have just drawn an <a href="https://en.wikipedia.org/wiki/Implicit_surface">implicit surface</a>.
 
 <h1>Step 5: one more implicit surface</h1>
 Why do I evaluate the product of sines only for the points lying on the sphere? Let us re-define the distance function:
