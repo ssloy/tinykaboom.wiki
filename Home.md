@@ -6,4 +6,4 @@ If you are interested by this project, you might want to [check my other tiny* r
 [![tinyraycaster](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/tinyraycaster.jpg)](https://github.com/ssloy/tinyraycaster/wiki)
 
 [![tinyrenderer](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/tinyrenderer.jpg)](https://github.com/ssloy/tinyrenderer/wiki)
-[![tinykaboom](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/tinykaboom.jpg)](https://github.com/ssloy/tinykaboom/wiki/https://github.com/ssloy/tinykaboom/wiki/KABOOM!-in-180-lines-of-bare-C--)
+[![tinykaboom](https://raw.githubusercontent.com/ssloy/tinyraycaster/master/doc/tinykaboom.jpg)](https://github.com/ssloy/tinykaboom/wiki/KABOOM!-in-180-lines-of-code)
